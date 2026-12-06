@@ -5,7 +5,8 @@ suppressMessages({
   library(limma)
 })
 
-out_dir <- "/Users/penglei/Downloads/脊柱-生信分析/因果分析与扩展验证_20261013"
+out_dir <- Sys.getenv("OPLL_EXTVAL_DIR",
+                      unset = "/Users/penglei/Downloads/脊柱-生信分析/因果分析与扩展验证_20261013")
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
 
 # 核心基因列表

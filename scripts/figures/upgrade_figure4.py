@@ -9,10 +9,12 @@ Panel layout (2x2):
 from PIL import Image, ImageDraw, ImageFont
 import os
 
-base = '/Users/penglei/Downloads/脊柱-生信分析/升级执行结果_20260911/升级版投稿包/figures'
+BASE = os.environ.get('OPLL_BASE', '/Users/penglei/Downloads/脊柱-生信分析')
+base = os.path.join(BASE, '升级执行结果_20260911', '升级版投稿包', 'figures')
 src = os.path.join(base, 'Figure4_communication_grouped.png')
 dst = os.path.join(base, 'Figure4_cell_matrix_interaction_mechanistic.png')
-dst_mb = '/Users/penglei/Downloads/脊柱-生信分析/期刊投稿定制包_20260822/Matrix Biology-艾斯/Figure4_cell_matrix_interaction_mechanistic.png'
+dst_mb = os.path.join(BASE, '期刊投稿定制包_20260822', 'Matrix Biology-艾斯',
+                      'Figure4_cell_matrix_interaction_mechanistic.png')
 
 # Load the original grouped figure (we'll extract/use its panels)
 # The original has heatmap (top-left), ligand-receptor (top-right), pathways (bottom)

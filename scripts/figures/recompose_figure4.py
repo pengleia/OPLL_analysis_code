@@ -5,7 +5,8 @@ Layout: 2x2 grid, all panels equal width.
 from PIL import Image
 import os
 
-d = '/Users/penglei/Downloads/脊柱-生信分析/首投推荐_终稿推进包_20260822/JOT_首投版/Figure1-8'
+BASE = os.environ.get('OPLL_BASE', '/Users/penglei/Downloads/脊柱-生信分析')
+d = os.path.join(BASE, '首投推荐_终稿推进包_20260822', 'JOT_首投版', 'Figure1-8')
 files = [
     'Figure4A_Schematic model of the fibroblast-ECM feed-forward loop.png',
     'Figure4B_Top ligand-receptor interactions in OPLL-dominant clusters.png',

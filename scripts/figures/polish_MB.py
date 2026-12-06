@@ -11,9 +11,12 @@ Modifications per user's 7 points:
 """
 from docx import Document
 from copy import deepcopy
+import os
 
-src = '/Users/penglei/Downloads/脊柱-生信分析/期刊投稿定制包_20260822/Matrix Biology-艾斯/MB-main manuscript.docx'
-dst = '/Users/penglei/Downloads/脊柱-生信分析/期刊投稿定制包_20260822/Matrix Biology-艾斯/MB-main manuscript_ECM-focused.docx'
+BASE = os.environ.get('OPLL_BASE', '/Users/penglei/Downloads/脊柱-生信分析')
+MB_DIR = os.path.join(BASE, '期刊投稿定制包_20260822', 'Matrix Biology-艾斯')
+src = os.path.join(MB_DIR, 'MB-main manuscript.docx')
+dst = os.path.join(MB_DIR, 'MB-main manuscript_ECM-focused.docx')
 
 doc = Document(src)
 

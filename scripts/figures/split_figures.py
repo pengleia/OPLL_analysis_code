@@ -5,8 +5,10 @@ Output folder: Figure1-8 (single figures)
 from PIL import Image
 import os
 
-src_dir = '/Users/penglei/Downloads/脊柱-生信分析/首投推荐_终稿推进包_20260822/JOT_首投版/Figure1-8_终版组图'
-dst_dir = '/Users/penglei/Downloads/脊柱-生信分析/首投推荐_终稿推进包_20260822/JOT_首投版/Figure1-8'
+BASE = os.environ.get('OPLL_BASE', '/Users/penglei/Downloads/脊柱-生信分析')
+
+src_dir = os.path.join(BASE, '首投推荐_终稿推进包_20260822', 'JOT_首投版', 'Figure1-8_终版组图')
+dst_dir = os.path.join(BASE, '首投推荐_终稿推进包_20260822', 'JOT_首投版', 'Figure1-8')
 os.makedirs(dst_dir, exist_ok=True)
 
 def save_crop(img, box, name):

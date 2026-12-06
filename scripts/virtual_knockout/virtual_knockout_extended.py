@@ -30,7 +30,7 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from PIL import Image
 
-BASE = "/Users/penglei/Downloads/脊柱-生信分析"
+BASE = os.environ.get("OPLL_BASE", "/Users/penglei/Downloads/脊柱-生信分析")
 H5AD = f"{BASE}/OPLL_analysis/GSE241505_scRNA/GSE241505_processed.h5ad"
 GENIE3 = f"{BASE}/OPLL_analysis/SCENIC_full_results/tables/genie3_full_genome_adjacencies.csv"
 COEXP = f"{BASE}/因果分析与扩展验证_20261013/POSTN_coexpression_OPLL.csv"

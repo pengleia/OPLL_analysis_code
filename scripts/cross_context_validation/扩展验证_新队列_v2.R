@@ -5,7 +5,8 @@ suppressMessages({
   library(limma)
 })
 
-out_dir <- "/Users/penglei/Downloads/脊柱-生信分析/因果分析与扩展验证_20261013"
+out_dir <- Sys.getenv("OPLL_EXTVAL_DIR",
+                      unset = "/Users/penglei/Downloads/脊柱-生信分析/因果分析与扩展验证_20261013")
 
 core_genes <- c("POSTN", "ITGA11", "TGFB1", "CTGF", "COL1A1", "COL1A2", "FN1",
                 "CD44", "RUNX2", "BMP4", "BMP2", "ENPP1", "SERPINE1", "TIMP1", "MMP9",
@@ -29,13 +30,13 @@ cat("样本数:", ncol(expr83569), "探针数:", nrow(expr83569), "\n")
 cat("rownames 前5:", head(rownames(expr83569), 5), "\n")
 
 # 需要 GPL 平台映射 - 从 GEO 获取平台注释
-# GSE83569 用 GPL570 (Affymetrix HG-U133_Plus_2)
-cat("\n下载 GPL570 平台映射...\n")
-gpl570 <- getGEO("GPL570", destdir = out_dir)
-gpl_table <- Table(gpl570)
+# GSE83569 用 GPL16699 (Agilent-039494 SurePrint G3 Human GE v2 8x60K)
+cat("\n下载 GPL16699 平台映射...\n")
+gpl16699 <- getGEO("GPL16699", destdir = out_dir)
+gpl_table <- Table(gpl16699)
 # 找到基因符号列
 symbol_col <- grep("gene symbol|Gene Symbol|Symbol", colnames(gpl_table), ignore.case = TRUE, value = TRUE)
-cat("GPL570 基因名列:", symbol_col[1], "\n")
+cat("GPL16699 基因名列:", symbol_col[1], "\n")
 
 # 映射探针到基因
 probe_to_gene <- setNames(gpl_table[[symbol_col[1]]], gpl_table$ID)
@@ -87,12 +88,12 @@ cat("rownames 前5:", head(rownames(expr106253), 5), "\n")
 cat("pData 列名:", colnames(pdata106253), "\n")
 cat("样本标题:\n"); print(pdata106253$title)
 
-# GPL 平台映射 GPL16686 (Agilent SurePrint G3 Human GE v2)
-cat("\n下载 GPL16686 平台映射...\n")
-gpl16686 <- getGEO("GPL16686", destdir = out_dir)
-gpl_table2 <- Table(gpl16686)
+# GPL 平台映射 GPL21827 (Agilent)
+cat("\n下载 GPL21827 平台映射...\n")
+gpl21827 <- getGEO("GPL21827", destdir = out_dir)
+gpl_table2 <- Table(gpl21827)
 symbol_col2 <- grep("gene symbol|Gene Symbol|Symbol", colnames(gpl_table2), ignore.case = TRUE, value = TRUE)
-cat("GPL16686 基因名列:", symbol_col2[1], "\n")
+cat("GPL21827 基因名列:", symbol_col2[1], "\n")
 
 probe_to_gene2 <- setNames(gpl_table2[[symbol_col2[1]]], gpl_table2$ID)
 mapped_genes2 <- probe_to_gene2[rownames(expr106253)]
