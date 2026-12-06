@@ -1,0 +1,27 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# Data / large intermediate outputs (data are available from GEO)
+data/*.gz
+data/*.h5ad
+*.h5ad
+*.rds
+*.RData
+
+# Figure outputs
+*.tif
+*.tiff
